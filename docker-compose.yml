@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: tournament_manager_api
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+      DB_PATH: /app/database.sqlite
+      TYPEORM_SYNC: 'true'
+    volumes:
+      - .:/app
+      - /app/node_modules
